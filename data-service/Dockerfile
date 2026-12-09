@@ -7,8 +7,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl \
 
 WORKDIR /app
 
-COPY data-service/requirements.txt ./
-RUN pip install --no-cache-dir -r requirements.txt
+COPY data-service/requirements.lock ./requirements.lock
+RUN pip install --no-cache-dir -r requirements.lock
 
 COPY data-service/app/ ./app/
 COPY data-service/celery_app.py data-service/seed_data.py ./

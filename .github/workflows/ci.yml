@@ -8,6 +8,10 @@ on:
     branches:
       - '**'
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
@@ -39,19 +43,21 @@ jobs:
           # TestDataIntegrity needs the (untracked) source NetCDF files; the other tests are self-contained.
           ctest --test-dir cpp_visualizer/build --output-on-failure -E TestDataIntegrity
 
-      - name: Data-service tests (engine + API against the committed data catalog)
+      - name: Data-service lint and tests (engine + API against the committed data catalog)
         run: |
           cd data-service
           python -m venv venv
           source venv/bin/activate
-          pip install -r requirements.txt pytest
-          PYTHONPATH=. pytest tests/ -q
+          pip install -r requirements-dev.txt
+          ruff check app
+          PYTHONPATH=. pytest tests/test_engine_unit.py tests/test_security_and_api.py --cov=app --cov-fail-under=30 -q
 
-      - name: Gateway build
+      - name: Gateway build and tests
         run: |
           cd gateway
           npm ci
           npm run build
+          npm test
 
       - name: IPFS manifest matches the published files
         run: node scripts/ipfs/check-manifest.mjs
