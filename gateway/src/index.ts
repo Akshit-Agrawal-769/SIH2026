@@ -26,6 +26,13 @@ const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS || 'http://localhost:30
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
 
+app.use((req: Request, res: Response, next: NextFunction) => {
+  const reqId = (req.headers['x-request-id'] as string) || crypto.randomUUID();
+  req.headers['x-request-id'] = reqId;
+  res.setHeader('X-Request-ID', reqId);
+  next();
+});
+
 app.use(
   cors({
     origin: allowedOrigins.includes('*') ? '*' : allowedOrigins,
