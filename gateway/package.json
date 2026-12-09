@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "API Gateway and WebSocket service for INCOIS 3D Ocean Data Visualization Platform",
   "main": "dist/index.js",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
