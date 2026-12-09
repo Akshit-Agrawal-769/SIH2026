@@ -4,7 +4,7 @@
   "description": "API Gateway and WebSocket service for INCOIS 3D Ocean Data Visualization Platform",
   "main": "dist/index.js",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "tsx watch src/index.ts",
